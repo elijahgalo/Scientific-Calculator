@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A complete scientific calculator with advanced mathematical tools.">
+    <title>Elijah's Ultimate Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+    <header class="header">
+        <div>
+            <h1>Scientific Calculator</h1>
+            <p>Ultimate Calculator by Elijah Gallo</p>
+        </div>
+        <div class="header-actions">
+            <button id="themeToggle" aria-label="Toggle theme">🌙</button>
+            <button id="soundToggle" aria-label="Toggle sound">🔊</button>
+        </div>
+    </header>
+
+    <nav class="tabs" aria-label="Calculator sections">
+        <button class="tab active" data-tab="calculator">Calculator</button>
+        <button class="tab" data-tab="history">History</button>
+        <button class="tab" data-tab="tools">Tools</button>
+        <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+
+    <section id="calculator" class="panel active">
+        <div class="display-area">
+            <div id="previousDisplay" aria-live="polite"></div>
+            <label class="sr-only" for="display">Calculator display</label>
+            <input id="display" type="text" value="0" readonly>
+            <div id="status" aria-live="polite">Ready</div>
+        </div>
+
+        <div class="toolbar">
+            <button id="degreeBtn" class="selected">DEG</button>
+            <button id="radianBtn">RAD</button>
+            <span id="memoryIndicator">Memory: empty</span>
+        </div>
+
+        <div class="memory-buttons">
+            <button data-action="mc">MC</button>
+            <button data-action="mr">MR</button>
+            <button data-action="mplus">M+</button>
+            <button data-action="minus">M−</button>
+            <button data-action="ms">MS</button>
+        </div>
+
+        <div class="buttons">
+            <button data-action="sin">sin</button>
+            <button data-action="cos">cos</button>
+            <button data-action="tan">tan</button>
+            <button data-action="asin">sin⁻¹</button>
+            <button data-action="acos">cos⁻¹</button>
+
+            <button data-action="atan">tan⁻¹</button>
+            <button data-action="log">log</button>
+            <button data-action="ln">ln</button>
+            <button data-action="sqrt">√</button>
+            <button data-action="cbrt">∛</button>
+
+            <button data-action="square">x²</button>
+            <button data-action="cube">x³</button>
+            <button data-action="power">xʸ</button>
+            <button data-action="factorial">x!</button>
+            <button data-action="reciprocal">1/x</button>
+
+            <button data-action="abs">|x|</button>
+            <button data-action="percent">%</button>
+            <button data-action="mod">mod</button>
+            <button data-action="fraction">a/b</button>
+            <button data-action="sci">EXP</button>
+
+            <button data-value="(">(</button>
+            <button data-value=")">)</button>
+            <button data-value="π">π</button>
+            <button data-value="e">e</button>
+            <button data-action="random">RAND</button>
+
+            <button class="danger" data-action="clear">AC</button>
+            <button class="danger" data-action="delete">DEL</button>
+            <button class="operator" data-value="/">÷</button>
+            <button class="operator" data-value="*">×</button>
+            <button class="operator" data-value="-">−</button>
+
+            <button data-value="7">7</button>
+            <button data-value="8">8</button>
+            <button data-value="9">9</button>
+            <button class="operator" data-value="+">+</button>
+            <button data-action="ans">ANS</button>
+
+            <button data-value="4">4</button>
+            <button data-value="5">5</button>
+            <button data-value="6">6</button>
+            <button data-value="1">1</button>
+            <button data-value="2">2</button>
+
+            <button data-value="3">3</button>
+            <button data-value="0">0</button>
+            <button data-value=".">.</button>
+            <button class="operator" data-action="sign">±</button>
+            <button class="equals" data-action="calculate">=</button>
+        </div>
+    </section>
+
+    <section id="history" class="panel">
+        <div class="section-heading">
+            <h2>Calculation History</h2>
+            <button id="clearHistory" class="danger-button">Clear history</button>
+        </div>
+        <p class="muted">Select a calculation to load its answer.</p>
+        <ul id="historyList"></ul>
+    </section>
+
+    <section id="tools" class="panel">
+        <h2>Advanced Tools</h2>
+
+        <div class="tool-card">
+            <h3>Unit Converter</h3>
+            <label for="conversionType">Conversion type</label>
+            <select id="conversionType">
+                <option value="length">Length</option>
+                <option value="mass">Mass</option>
+                <option value="temperature">Temperature</option>
+            </select>
+            <label for="conversionValue">Value</label>
+            <input id="conversionValue" type="number" value="1">
+            <div class="two-columns">
+                <select id="fromUnit" aria-label="From unit"></select>
+                <select id="toUnit" aria-label="To unit"></select>
+            </div>
+            <button id="convertButton" class="primary-button">Convert</button>
+            <p id="conversionResult" class="result-text">Your result will appear here.</p>
+        </div>
+
+        <div class="tool-card">
+            <h3>Random Number Generator</h3>
+            <label for="randomMin">Minimum</label>
+            <input id="randomMin" type="number" value="1">
+            <label for="randomMax">Maximum</label>
+            <input id="randomMax" type="number" value="100">
+            <button id="generateRandom" class="primary-button">Generate number</button>
+            <p id="randomResult" class="result-text">Your number will appear here.</p>
+        </div>
+
+        <div class="tool-card">
+            <h3>Fraction Helper</h3>
+            <label for="fractionInput">Decimal number</label>
+            <input id="fractionInput" type="number" step="any" value="0.5">
+            <button id="fractionConvert" class="primary-button">Convert to fraction</button>
+            <p id="fractionResult" class="result-text">1/2</p>
+        </div>
+    </section>
+
+    <section id="settings" class="panel">
+        <h2>Calculator Settings</h2>
+        <div class="tool-card">
+            <label for="precision">Decimal precision</label>
+            <select id="precision">
+                <option value="2">2 decimal places</option>
+                <option value="4">4 decimal places</option>
+                <option value="6" selected>6 decimal places</option>
+                <option value="8">8 decimal places</option>
+                <option value="10">10 decimal places</option>
+                <option value="12">12 decimal places</option>
+                <option value="full">Full precision</option>
+            </select>
+
+            <label class="check-label">
+                <input type="checkbox" id="scientificNotation">
+                Use scientific notation for very large or small numbers
+            </label>
+            <label class="check-label">
+                <input type="checkbox" id="animations" checked>
+                Enable animations
+            </label>
+
+            <button id="saveSettings" class="primary-button">Save settings</button>
+            <button id="clearData" class="danger-button">Clear all saved data</button>
+            <p id="settingsMessage" class="muted" aria-live="polite"></p>
+        </div>
+
+        <div class="tool-card about">
+            <h3>About this calculator</h3>
+            <p>Built by Elijah Gallo.</p>
+            <p>A learning project featuring arithmetic, scientific mathematics, memory, history and conversion tools.</p>
+            <p>Version 2.0</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Elijah Gallo | Ultimate Scientific Calculator</p>
+    </footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
