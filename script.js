@@ -584,7 +584,7 @@ function memoryAction(action) {
                 showStatus("Value added to memory.");
                 break;
 
-            case "mminus":
+            case "minus":
                 memory = (memory ?? 0) - evaluate(expression);
                 showStatus("Value subtracted from memory.");
                 break;
@@ -623,7 +623,7 @@ buttons.forEach(button => {
             return;
         }
 
-        if (["mc", "mr", "ms", "mplus", "mminus"].includes(action)) {
+        if (["mc", "mr", "ms", "mplus", "minus"].includes(action)) {
             memoryAction(action);
             return;
         }
